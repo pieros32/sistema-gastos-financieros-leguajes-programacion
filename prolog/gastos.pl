@@ -160,7 +160,13 @@ f1 :-
     categorias(Cs), mes_base(MB), mes_corte(MC), primer_dia(P), ultimo_dia(U), dia_corte(DC),
     forall(member(C, Cs),
            ( total(C, MB, P, U, A), total(C, MC, P, DC, S), soles(A, SA), soles(S, SS),
-             format("~w: agosto ~2f / septiembre ~2f~n", [C, SA, SS]) )).
+             format("~w: agosto ~2f / septiembre ~2f~n", [C, SA, SS]) )),
+    findall(X, (member(C, Cs), total(C, MB, P, U, X)), LA),
+    sum_list(LA, TA),
+    findall(Y, (member(C, Cs), total(C, MC, P, DC, Y)), LS),
+    sum_list(LS, TS),
+    soles(TA, STA), soles(TS, STS),
+    format("TOTAL: agosto ~2f / septiembre ~2f~n", [STA, STS]).
 
 % F2: microgastos y patrón hormiga (findall con condición, condicional, forall)
 f2 :-
