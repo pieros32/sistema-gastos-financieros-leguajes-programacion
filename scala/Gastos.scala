@@ -136,8 +136,12 @@ final class Gastos(gastos: List[Gasto], ingresos: List[Ingreso]) {
   def liquidez: Double = saldoActual + IngresoRestante - gastoVariable.toDouble / DiasVentana * DiasRestantes
 
   // F1: total por categoría en agosto y septiembre (filtrar, reducir, recorrer)
-  def f1(): Unit =
+  def f1(): Unit = {
     Categorias.foreach(c => println(s"$c: agosto ${soles(total(c, MesBase, PrimerDia, UltimoDia))} / septiembre ${soles(total(c, MesCorte, PrimerDia, DiaCorte))}"))
+    val totalAgosto = Categorias.map(c => total(c, MesBase, PrimerDia, UltimoDia)).sum
+    val totalSeptiembre = Categorias.map(c => total(c, MesCorte, PrimerDia, DiaCorte)).sum
+    println(s"TOTAL: agosto ${soles(totalAgosto)} / septiembre ${soles(totalSeptiembre)}")
+  }
 
   // F2: microgastos y patrón hormiga en la ventana (filtrar, condicional, recorrer)
   def f2(): Unit =
